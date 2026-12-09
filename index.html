@@ -26,6 +26,7 @@
        Satır içi script bilerek YOK: sayfa sunucudan bağımsız ve statik. -->
   <script src="theme.js"></script>
   <script src="lang.js" defer></script>
+  <script src="waitlist.js" defer></script>
 </head>
 
 <body>
@@ -81,6 +82,35 @@
         Gelir–gider takibinden kredi ve fatura yönetimine kadar firmanızın tüm finansal
         süreçlerini yapay zeka destekli modern bir ERP deneyimiyle yönetin.
       </p>
+
+      <form id="waitlistForm" class="waitlist-form" novalidate>
+        <div class="waitlist-satir">
+          <label for="waitlistEmail" class="sr-only" data-i18n="waitlist_label">Kurumsal e-posta adresiniz</label>
+          <input
+            id="waitlistEmail"
+            class="waitlist-input"
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="ornek@firmaniz.com"
+            data-i18n-placeholder="waitlist_placeholder"
+            required
+          >
+          <button id="waitlistSubmit" class="waitlist-btn" type="submit" data-i18n="waitlist_btn">
+            Bekleme Listesine Katıl
+          </button>
+        </div>
+
+        <label class="onay-satir">
+          <input id="waitlistConsent" class="onay-kutu" type="checkbox" required>
+          <span class="onay-metin">
+            <span data-i18n="onay_metin_on">E-posta adresimin yalnızca canlıya çıkış bilgilendirmesi amacıyla işlenmesini kabul ediyorum.</span>
+            <button type="button" class="metin-link" data-modal-ac="sozlesmeModal" data-i18n="onay_link">Aydınlatma Metni</button>
+          </span>
+        </label>
+
+        <p id="waitlistDurum" class="waitlist-durum" role="status" aria-live="polite"></p>
+      </form>
 
       <div class="bilgi-seridi">
         <span class="bilgi-oge">
@@ -162,8 +192,52 @@
   <footer class="dip">
     <div class="dip-icerik">
       <span data-i18n="dip_yazi">&copy; 2026 IndieCore — Firmanız için geliştiriliyor.</span>
-      <a href="https://indiecore.online">indiecore.online</a>
+      <div class="dip-baglantilar">
+        <button type="button" class="metin-link" data-modal-ac="sozlesmeModal" data-i18n="dip_gizlilik">Gizlilik &amp; Aydınlatma</button>
+        <a href="https://indiecore.online">indiecore.online</a>
+      </div>
     </div>
   </footer>
+
+  <!-- Aydınlatma Metni & E-posta İşleme Sözleşmesi Modalı -->
+  <div id="sozlesmeModal" class="modal-kaplama" hidden aria-hidden="true">
+    <div class="modal-kutu" role="dialog" aria-modal="true" aria-labelledby="sozlesmeBaslik">
+      <div class="modal-ust">
+        <h2 id="sozlesmeBaslik" class="modal-baslik" data-i18n="modal_baslik">Kişisel Verilerin İşlenmesi ve Aydınlatma Metni</h2>
+        <button type="button" class="modal-kapat" data-modal-kapat aria-label="Kapat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-govde">
+        <p data-i18n="modal_p1">
+          IndieCore bekleme listesi (waitlist) kapsamında paylaştığınız e-posta adresi, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca yalnızca platformun canlıya geçişi, erken erişim daveti ve ürün lansman bilgilendirmelerinin iletilmesi amacıyla işlenmektedir.
+        </p>
+        <p data-i18n="modal_p2">
+          E-posta adresiniz üçüncü taraflara satılmaz veya pazarlama ağlarıyla paylaşılmaz. Bilgilendirme e-postaları, güvenli e-posta gönderim altyapısı (Resend) aracılığıyla gönderilir.
+        </p>
+        <p data-i18n="modal_p3">
+          Dilediğiniz zaman gönderilen e-postalardaki abonelikten çıkma bağlantısını kullanarak veya bizimle iletişime geçerek verilerinizin silinmesini talep edebilirsiniz.
+        </p>
+      </div>
+      <div class="modal-alt">
+        <button type="button" class="waitlist-btn" data-modal-kapat data-i18n="modal_tamam">Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Çerez / Yerel Depolama Onay Bildirimi -->
+  <aside id="cerezBanner" class="cerez-banner" hidden role="region" aria-label="Çerez Tercihleri">
+    <p class="cerez-metin">
+      <span data-i18n="cerez_metin">Bu site; tema ve dil tercihlerinizi hatırlamak için yalnızca gerekli tarayıcı depolamasını kullanır.</span>
+      <button type="button" class="metin-link" data-modal-ac="sozlesmeModal" data-i18n="cerez_detay">Detaylar</button>
+    </p>
+    <div class="cerez-butonlar">
+      <button id="cerezZorunluBtn" type="button" class="cerez-ikincil" data-i18n="cerez_zorunlu">Yalnızca Zorunlu</button>
+      <button id="cerezKabulBtn" type="button" class="cerez-birincil" data-i18n="cerez_kabul">Kabul Et</button>
+    </div>
+  </aside>
 </body>
 </html>

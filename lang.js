@@ -15,6 +15,11 @@
       baslik_1: 'Firmanızın finansı,',
       baslik_2: 'tek çatı altında.',
       slogan: 'Gelir–gider takibinden kredi ve fatura yönetimine kadar firmanızın tüm finansal süreçlerini yapay zeka destekli modern bir ERP deneyimiyle yönetin.',
+      waitlist_label: 'Kurumsal e-posta adresiniz',
+      waitlist_placeholder: 'ornek@firmaniz.com',
+      waitlist_btn: 'Bekleme Listesine Katıl',
+      onay_metin_on: 'E-posta adresimin yalnızca canlıya çıkış bilgilendirmesi amacıyla işlenmesini kabul ediyorum.',
+      onay_link: 'Aydınlatma Metni',
       bilgi_1: 'Kurumsal Güvenlik',
       bilgi_2: 'Anlık Nakit Akışı',
       bilgi_3: 'AI Destekli Analiz',
@@ -27,6 +32,16 @@
       kart_4_baslik: 'Kurumsal AI Asistan',
       kart_4_aciklama: 'Firmanızın finansal verilerini yorumlayan akıllı asistanla raporlara saniyeler içinde ulaşın.',
       dip_yazi: '© 2026 IndieCore — Firmanız için geliştiriliyor.',
+      dip_gizlilik: 'Gizlilik & Aydınlatma',
+      modal_baslik: 'Kişisel Verilerin İşlenmesi ve Aydınlatma Metni',
+      modal_p1: 'IndieCore bekleme listesi (waitlist) kapsamında paylaştığınız e-posta adresi, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca yalnızca platformun canlıya geçişi, erken erişim daveti ve ürün lansman bilgilendirmelerinin iletilmesi amacıyla işlenmektedir.',
+      modal_p2: 'E-posta adresiniz üçüncü taraflara satılmaz veya pazarlama ağlarıyla paylaşılmaz. Bilgilendirme e-postaları, güvenli e-posta gönderim altyapısı (Resend) aracılığıyla gönderilir.',
+      modal_p3: 'Dilediğiniz zaman gönderilen e-postalardaki abonelikten çıkma bağlantısını kullanarak veya bizimle iletişime geçerek verilerinizin silinmesini talep edebilirsiniz.',
+      modal_tamam: 'Anladım',
+      cerez_metin: 'Bu site; tema ve dil tercihlerinizi hatırlamak için yalnızca gerekli tarayıcı depolamasını kullanır.',
+      cerez_detay: 'Detaylar',
+      cerez_zorunlu: 'Yalnızca Zorunlu',
+      cerez_kabul: 'Kabul Et',
       tema_etiket: 'Temayı değiştir',
       dil_etiket: 'Dili İngilizceye çevir'
     },
@@ -38,6 +53,11 @@
       baslik_1: "Your company's finance,",
       baslik_2: 'under one roof.',
       slogan: "Manage all of your company's financial processes—from income and expense tracking to loans and invoicing—with an AI-powered modern ERP experience.",
+      waitlist_label: 'Your work email address',
+      waitlist_placeholder: 'name@company.com',
+      waitlist_btn: 'Join Waitlist',
+      onay_metin_on: 'I agree to the processing of my email address solely for launch notifications.',
+      onay_link: 'Privacy Notice',
       bilgi_1: 'Enterprise Security',
       bilgi_2: 'Real-Time Cash Flow',
       bilgi_3: 'AI-Powered Analytics',
@@ -50,6 +70,16 @@
       kart_4_baslik: 'Corporate AI Assistant',
       kart_4_aciklama: "Access financial reports in seconds with an intelligent assistant that interprets your company's data.",
       dip_yazi: '© 2026 IndieCore — Built for your business.',
+      dip_gizlilik: 'Privacy & Notice',
+      modal_baslik: 'Email Processing & Privacy Notice',
+      modal_p1: 'The email address you submit to the IndieCore waitlist is processed solely to notify you about platform launch, early access invitations, and product release updates.',
+      modal_p2: 'Your email address is never sold to third parties or shared with advertising networks. Launch notifications are delivered via our secure email infrastructure (Resend).',
+      modal_p3: 'You can unsubscribe or request deletion of your data at any time using the unsubscribe link in our emails or by contacting us.',
+      modal_tamam: 'Got it',
+      cerez_metin: 'This site uses only essential browser storage to remember your theme and language preferences.',
+      cerez_detay: 'Details',
+      cerez_zorunlu: 'Essential Only',
+      cerez_kabul: 'Accept',
       tema_etiket: 'Toggle theme',
       dil_etiket: 'Switch language to Turkish'
     }
@@ -78,6 +108,14 @@
       var anahtar = ogeler[i].getAttribute('data-i18n');
       if (sozluk[anahtar]) {
         ogeler[i].textContent = sozluk[anahtar];
+      }
+    }
+
+    var placeholderOgeler = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var j = 0; j < placeholderOgeler.length; j++) {
+      var pAnahtar = placeholderOgeler[j].getAttribute('data-i18n-placeholder');
+      if (sozluk[pAnahtar]) {
+        placeholderOgeler[j].setAttribute('placeholder', sozluk[pAnahtar]);
       }
     }
 
