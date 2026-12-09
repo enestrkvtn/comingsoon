@@ -208,17 +208,20 @@ body {
 .kahraman {
   max-width: 720px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   animation: yukariGel .55s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .kahraman-logo {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 84px;
   height: 84px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   border-radius: 24px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -233,25 +236,21 @@ body {
 
 .marka-halka {
   transform-origin: 50% 50%;
-  animation: dolan 2.8s cubic-bezier(.65, 0, .35, 1) infinite;
-  transform: rotate(-90deg);
+  animation: dolan 1.8s linear infinite;
 }
 
 @keyframes dolan {
-  from { stroke-dashoffset: 28; }
-  to   { stroke-dashoffset: -72; }
+  from { transform: rotate(-90deg); }
+  to   { transform: rotate(270deg); }
 }
 
 .ust-etiket {
-  display: inline-block;
+  display: block;
   margin: 0 0 14px;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 13px;
+  color: var(--text);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
 .baslik {
