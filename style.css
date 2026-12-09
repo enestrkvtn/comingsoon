@@ -148,6 +148,29 @@ body {
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 
+.dil-btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 12px/1 inherit;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: color .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.dil-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
 .tema-btn {
   width: 36px;
   height: 36px;
@@ -442,6 +465,7 @@ body {
   }
 
   body,
+  .dil-btn,
   .tema-btn,
   .kart,
   .dip a {
