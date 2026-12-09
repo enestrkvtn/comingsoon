@@ -6,7 +6,7 @@
  * veya Formspree/Cloudflare Worker URL'niz) değiştirin.
  */
 (function () {
-  var WAITLIST_ENDPOINT = '';
+  var WAITLIST_ENDPOINT = 'https://indiecore-waitlist.mehmetenesturkvatan2009.workers.dev';
   var CEREZ_ANAHTAR = 'cerez_onay';
 
   var MESAJLAR = {
