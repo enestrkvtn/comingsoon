@@ -1,17 +1,23 @@
 /* ==========================================================
    IndieCore - Yakında sayfası
    Renkler ana uygulamadan (public/css/style.css + koyu.css)
-   birebir alındı: sayfa ve uygulama aynı görünsün.
+   alındı: sayfa ve uygulama aynı görsel dili paylaşır.
    ========================================================== */
 
 :root {
   --bg: #f7f7f8;
   --surface: #ffffff;
+  --surface-hover: #fbfbfc;
   --border: #e6e6ea;
+  --border-strong: #d4d4dc;
   --text: #17171b;
-  --muted: #6b6b77;
+  --muted: #646470;
   --accent: #2f6bff;
   --accent-soft: rgba(47, 107, 255, 0.10);
+  --accent-glow: rgba(47, 107, 255, 0.14);
+  --grid-line: rgba(23, 23, 27, 0.045);
+  --shadow-card: 0 1px 2px rgba(13, 13, 15, 0.04), 0 8px 24px rgba(13, 13, 15, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(47, 107, 255, 0.08), 0 14px 32px rgba(13, 13, 15, 0.07);
 
   color-scheme: light dark;
 }
@@ -20,11 +26,17 @@
   :root:not([data-tema="acik"]) {
     --bg: #0d0d0f;
     --surface: #141417;
+    --surface-hover: #19191d;
     --border: #232329;
+    --border-strong: #31313a;
     --text: #ffffff;
-    --muted: #8e8e99;
+    --muted: #92929e;
     --accent: #2f6bff;
     --accent-soft: rgba(47, 107, 255, 0.16);
+    --accent-glow: rgba(47, 107, 255, 0.18);
+    --grid-line: rgba(255, 255, 255, 0.035);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.25);
+    --shadow-card-hover: 0 6px 18px rgba(47, 107, 255, 0.14), 0 16px 36px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -32,86 +44,109 @@
 :root[data-tema="koyu"] {
   --bg: #0d0d0f;
   --surface: #141417;
+  --surface-hover: #19191d;
   --border: #232329;
+  --border-strong: #31313a;
   --text: #ffffff;
-  --muted: #8e8e99;
+  --muted: #92929e;
   --accent-soft: rgba(47, 107, 255, 0.16);
+  --accent-glow: rgba(47, 107, 255, 0.18);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 6px 18px rgba(47, 107, 255, 0.14), 0 16px 36px rgba(0, 0, 0, 0.4);
 }
 
 * { box-sizing: border-box; }
 
-html, body { height: 100%; }
+html {
+  min-height: 100%;
+}
 
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
   font: 400 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  display: grid;
-  place-items: center;
-  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
   transition: background .2s ease, color .2s ease;
 }
 
-/* Yumuşak arka plan halesi — kart yüzer gibi dursun */
-body::before {
-  content: "";
+/* ------------------------------------------------------------ arka plan */
+.arka-izgara {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(60% 50% at 50% 0%, var(--accent-soft), transparent 70%);
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 22%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 22%, #000 30%, transparent 100%);
 }
 
-.sahne {
+.arka-isik {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(58% 45% at 50% -5%, var(--accent-glow), transparent 72%);
+}
+
+/* ------------------------------------------------------------ üst bar */
+.ust-bar {
   position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 520px;
-  text-align: center;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-/* ------------------------------------------------------------ logo */
-.marka { color: var(--accent); margin-bottom: 26px; }
-.marka svg { display: block; margin: 0 auto; overflow: visible; }
-
-/* Halka bir tur dolansın ve dursun. Yumuşak, dikkat çekmeyen. */
-.marka-halka {
-  transform-origin: 50% 50%;
-  animation: dolan 2.6s cubic-bezier(.65, 0, .35, 1) infinite;
-  transform: rotate(-90deg);
-}
-
-@keyframes dolan {
-  from { stroke-dashoffset: 26; }
-  to   { stroke-dashoffset: -74; }
-}
-
-/* ------------------------------------------------------------ metin */
-.baslik {
-  margin: 0;
-  font-size: clamp(34px, 8vw, 52px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.slogan {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 17px;
-}
-
-.durum {
+.ust-marka {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin: 26px 0 0;
-  padding: 7px 15px 7px 12px;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.ust-logo {
+  color: var(--accent);
+  display: block;
+  overflow: visible;
+}
+
+.ust-sag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.durum-rozet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 11px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
+  color: var(--text);
+  box-shadow: var(--shadow-card);
 }
 
 .durum-nokta {
@@ -125,38 +160,229 @@ body::before {
 
 @keyframes nabiz {
   0%   { box-shadow: 0 0 0 0 var(--accent-soft); }
-  70%  { box-shadow: 0 0 0 9px transparent; }
+  70%  { box-shadow: 0 0 0 8px transparent; }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 
-/* ------------------------------------------------------------ özellikler */
-.ozellikler {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 30px 0 0;
-  padding: 0;
+.tema-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: color .15s ease, border-color .15s ease, transform .15s ease;
 }
 
-.ozellikler li {
-  padding: 7px 14px;
+.tema-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Güneş koyu temada, ay açık temada görünür. */
+.tema-btn .ikon-ay { grid-area: 1 / 1; }
+:root:not([data-tema="koyu"]) .tema-btn .ikon-ay:nth-of-type(1),
+:root[data-tema="koyu"] .tema-btn .ikon-ay:nth-of-type(2) { display: none; }
+
+/* ------------------------------------------------------------ ana sahne */
+.sahne {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 52px;
+}
+
+/* ------------------------------------------------------------ kahraman */
+.kahraman {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  animation: yukariGel .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.kahraman-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 22px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.kahraman-logo svg {
+  display: block;
+  overflow: visible;
+}
+
+.marka-halka {
+  transform-origin: 50% 50%;
+  animation: dolan 2.8s cubic-bezier(.65, 0, .35, 1) infinite;
+  transform: rotate(-90deg);
+}
+
+@keyframes dolan {
+  from { stroke-dashoffset: 28; }
+  to   { stroke-dashoffset: -72; }
+}
+
+.ust-etiket {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.baslik {
+  margin: 0;
+  font-size: clamp(34px, 5.5vw, 56px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.baslik-vurgu {
+  color: var(--accent);
+}
+
+.slogan {
+  margin: 18px auto 0;
+  max-width: 600px;
+  color: var(--muted);
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.65;
+}
+
+.bilgi-seridi {
+  margin-top: 28px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 18px;
+  padding: 10px 18px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.bilgi-oge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.bilgi-oge svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.bilgi-ayrac {
+  width: 1px;
+  height: 14px;
+  background: var(--border-strong);
+}
+
+/* ------------------------------------------------------------ özellik kartları */
+.ozellikler-alani {
+  animation: yukariGel .65s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+
+.kart-izgara {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kart {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.kart:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.kart-ikon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.kart-baslik {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.kart-aciklama {
+  margin: 0;
   font-size: 14px;
+  line-height: 1.55;
   color: var(--muted);
-  white-space: nowrap;
 }
 
-.alt {
-  margin: 28px 0 0;
-  color: var(--muted);
-  font-size: 15px;
+/* ------------------------------------------------------------ dip */
+.dip {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px 28px;
 }
 
-.dip { margin-top: 44px; }
+.dip-icerik {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
 
 .dip a {
   color: var(--muted);
@@ -167,32 +393,10 @@ body::before {
 }
 
 .dip a:hover,
-.dip a:focus-visible { color: var(--accent); border-color: var(--accent); }
-
-/* ------------------------------------------------------------ tema düğmesi */
-.tema-btn {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  z-index: 2;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--muted);
-  cursor: pointer;
-  transition: color .15s ease, border-color .15s ease;
+.dip a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
 }
-
-.tema-btn:hover { color: var(--accent); border-color: var(--accent); }
-
-/* Güneş koyu temada, ay açık temada görünür. */
-.tema-btn .ikon-ay { grid-area: 1 / 1; }
-:root:not([data-tema="koyu"]) .tema-btn .ikon-ay:nth-of-type(1),
-:root[data-tema="koyu"] .tema-btn .ikon-ay:nth-of-type(2) { display: none; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -200,8 +404,70 @@ body::before {
   border-radius: 6px;
 }
 
+@keyframes yukariGel {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 920px) {
+  .kart-izgara {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .ust-bar {
+    padding: 16px 18px;
+  }
+
+  .sahne {
+    padding: 16px 18px 36px;
+    gap: 36px;
+  }
+
+  .kart-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .bilgi-seridi {
+    border-radius: 16px;
+    padding: 12px 16px;
+  }
+
+  .bilgi-ayrac {
+    display: none;
+  }
+
+  .dip {
+    padding: 0 18px 24px;
+  }
+
+  .dip-icerik {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 /* Hareket azaltma tercihi olan kullanıcılar için animasyonlar kapanır. */
 @media (prefers-reduced-motion: reduce) {
-  .marka-halka, .durum-nokta { animation: none; }
-  body, .tema-btn, .dip a { transition: none; }
+  .marka-halka,
+  .durum-nokta,
+  .kahraman,
+  .ozellikler-alani {
+    animation: none;
+  }
+
+  body,
+  .tema-btn,
+  .kart,
+  .dip a {
+    transition: none;
+  }
 }
